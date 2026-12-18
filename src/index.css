@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0a0a0f;
+    color: #f1f5f9;
+  }
+
+  /* Optical compensation for light text on deep dark surfaces */
+  body {
+    letter-spacing: 0.005em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hit-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-6px, 2px, 0);
+  }
+  40% {
+    transform: translate3d(6px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  80% {
+    transform: translate3d(4px, 1px, 0);
+  }
+}
+
+@keyframes float-damage {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -38px, 0) scale(1);
+  }
+}
+
+.animate-hit-shake {
+  animation: hit-shake 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-float-damage {
+  animation: float-damage 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hit-shake,
+  .animate-float-damage {
+    animation: none;
+  }
+}

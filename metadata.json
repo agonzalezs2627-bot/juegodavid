@@ -1,0 +1,8 @@
+{
+  "name": "RankUp Tasks",
+  "description": "Plataforma de productividad gamificada estilo Esports donde tus tareas son villanos y el enfoque se mide en partidas clasificatorias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
